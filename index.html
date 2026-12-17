@@ -4,68 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal homepage for Jingyi Chen.">
+    <meta name="description" content="Jingyi Chen, PhD student at HKUST studying the reliability of AI agents and retrieval-augmented code generation.">
     <title>Jingyi Chen</title>
     <link rel="stylesheet" href="assets/css/site.css">
 </head>
 
-<body>
+<body id="top">
     <header class="site-shell topbar">
-        <a class="mark" href="#top">Jingyi Chen</a>
+        <h1 class="site-name"><a id="name" href="./">Jingyi Chen</a></h1>
         <nav class="nav-links" aria-label="Primary navigation">
             <a href="#about">About</a>
-            <a href="#education">Education</a>
             <a href="#publications">Publications</a>
+            <a href="#service">Service</a>
+            <a href="#teaching">Teaching</a>
+            <a href="#education">Education</a>
             <a href="#honors">Honors</a>
         </nav>
     </header>
 
-    <main id="top" class="site-shell">
-        <section class="hero" aria-labelledby="name">
-            <figure class="portrait-card">
-                <img id="profile-photo" src="" alt="">
-            </figure>
-
-            <div>
-                <!-- <p class="kicker">Academic Homepage</p> -->
-                <h1><span id="name"></span><span id="native-name" class="native-name"></span></h1>
-                <p id="role" class="role"></p>
-                <p class="meta"><span id="affiliation"></span> · <span id="location"></span></p>
-                <p class="meta">Email: <a id="email" href=""></a></p>
-                <div id="profile-links" class="quick-links" aria-label="Profile links"></div>
-                <div id="interests" class="chips" aria-label="Research interests"></div>
+    <main class="site-shell">
+        <section id="about" aria-label="About">
+            <img id="profile-photo" alt="">
+            <div class="bio">
+                <p id="about-text"></p>
+                <p id="research"></p>
+            </div>
+            <div class="contact">
+                <a id="email">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span></span>
+                </a>
+                <a id="github">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4a3.38 3.38 0 0 1 1-2.5c-3.34-.4-6.5-1.6-6.5-7A5.4 5.4 0 0 1 5 4.77 5.07 5.07 0 0 1 5.09 1S6.27.64 9 2.48a13.38 13.38 0 0 1 6 0C17.73.64 18.91 1 18.91 1A5.07 5.07 0 0 1 19 4.77a5.4 5.4 0 0 1 1.5 3.73c0 5.42-3.16 6.6-6.5 7A3.45 3.45 0 0 1 15 18v4M9 19c-3 .92-3-1.5-4-2"/></svg>
+                    GitHub
+                </a>
+                <span class="location">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10-8 12-2.5-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span id="location"></span>
+                </span>
             </div>
         </section>
 
-        <div class="content-grid">
-            <section id="about" class="section-card about-card" aria-labelledby="about-heading">
-                <h2 id="about-heading">About</h2>
-                <div id="about-text"></div>
-                <p>Advisors: <span id="advisors"></span>.</p>
-            </section>
+        <section id="publications" aria-labelledby="publications-heading">
+            <h2 id="publications-heading">Publications</h2>
+            <ol id="publication-list"></ol>
+        </section>
 
-            <section id="education" class="section-card education-card" aria-labelledby="education-heading">
-                <h2 id="education-heading">Education</h2>
-                <ul id="education-list" class="clean-list"></ul>
-            </section>
+        <section id="service" aria-labelledby="service-heading">
+            <h2 id="service-heading">Academic Service</h2>
+            <ul id="service-list"></ul>
+        </section>
 
-            <section id="publications" class="section-card" aria-labelledby="publications-heading">
-                <h2 id="publications-heading">Publications</h2>
-                <ol id="publication-list" class="clean-list publication-list"></ol>
-            </section>
+        <section id="teaching" aria-labelledby="teaching-heading">
+            <h2 id="teaching-heading">Teaching</h2>
+            <p>Postgraduate Teaching Assistant at HKUST</p>
+            <dl>
+                <dt>Fall 2026&ndash;27</dt>
+                <dd>
+                    <ul>
+                        <li><a href="https://prog-crs.hkust.edu.hk/ugcourse/2026-27/COMP#:~:text=COMP%203111">COMP 3111</a> Software Engineering</li>
+                        <li><a href="https://prog-crs.hkust.edu.hk/pgcourse/2026-27/CSIT#:~:text=CSIT%205100">CSIT 5100</a> Engineering Reliable Software Systems</li>
+                        <li><a href="https://prog-crs.hkust.edu.hk/pgcourse/2026-27/ARIN#:~:text=ARIN%205305">ARIN 5305</a> Artificial Intelligence in Software Engineering</li>
+                    </ul>
+                </dd>
+                <dt>Fall 2025&ndash;26</dt>
+                <dd>
+                    <ul>
+                        <li><a href="https://prog-crs.hkust.edu.hk/ugcourse/2025-26/COMP#:~:text=COMP%203111">COMP 3111</a> Software Engineering</li>
+                    </ul>
+                </dd>
+                <dt>Fall 2024&ndash;25</dt>
+                <dd>
+                    <ul>
+                        <li><a href="https://prog-crs.hkust.edu.hk/ugcourse/2024-25/COMP#:~:text=COMP%203211">COMP 3211</a> Fundamentals of Artificial Intelligence</li>
+                    </ul>
+                </dd>
+            </dl>
+        </section>
 
-            <section id="honors" class="section-card" aria-labelledby="honors-heading">
-                <h2 id="honors-heading">Honors</h2>
-                <ul id="honors-list" class="clean-list"></ul>
-            </section>
-        </div>
+        <section id="education" aria-labelledby="education-heading">
+            <h2 id="education-heading">Education</h2>
+            <ul id="education-list"></ul>
+        </section>
+
+        <section id="honors" aria-labelledby="honors-heading">
+            <h2 id="honors-heading">Honors</h2>
+            <ul id="honors-list"></ul>
+        </section>
     </main>
 
     <footer class="footer site-shell">
-        <span>&copy; 2024-2026 Jingyi Chen.</span>
+        <span>&copy; 2024&ndash;2026 Jingyi Chen</span>
+        <a href="#top">Back to top &uarr;</a>
     </footer>
 
+    <svg class="morning-glory vine-left" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="sky-blue" cx="50%" cy="54%" r="54%">
+                <stop offset=".12" stop-color="#fffef5"/>
+                <stop offset=".58" stop-color="#dceaff"/>
+                <stop offset="1" stop-color="#9dbffa"/>
+            </radialGradient>
+            <g id="heart">
+                <path d="M0 0Q14 -1 21 14"/>
+                <path class="leaf" d="M21 14C21 -3 48 -7 52 17C55 34 49 43 61 59C43 47 24 57 10 40C-4 24 7 6 21 14Z"/>
+                <path d="M21 14Q31 36 54 52M26 23Q32 19 43 22M32 31Q25 32 19 27M38 38Q37 33 44 31"/>
+            </g>
+            <g id="lobed">
+                <path d="M0 0Q18 0 22 13"/>
+                <path class="leaf" d="M22 13Q25 -1 46 3Q38 11 40 18C52 18 58 31 62 49C48 40 33 49 23 34Q17 43 5 41C11 34 0 12 22 13Z"/>
+                <path d="M22 13Q28 28 55 44M23 16L33 10M25 20Q17 22 14 32M32 28L44 27"/>
+            </g>
+            <g id="young">
+                <path d="M0 0Q12 11 20 13"/>
+                <path class="leaf" d="M20 13Q35 3 49 36C38 28 10 34 20 13Z"/>
+                <path d="M20 13Q28 24 43 31"/>
+            </g>
+            <g id="bud">
+                <path d="M0 0Q18 -9 26 9"/>
+                <path class="petal" fill="#ccdeff" d="M26 10C27 26 40 24 46 37C45 26 42 11 26 10ZM30 13Q39 17 40 26"/>
+                <path class="leaf" d="M24 7L35 11L29 12L29 19Q24 15 24 7Z"/>
+            </g>
+            <g id="corolla" class="petal">
+                <path fill="url(#sky-blue)" d="M0 -29C8 -25 20 -35 28 -10C27 -1 37 8 18 24C7 25 0 36 -18 24C-21 14 -36 12 -28 -10C-19 -14 -23 -30 0 -29Z"/>
+                <path fill="#fff" stroke="none" d="M0 -28Q2 -12 6 -7Q14 -5 27 -10Q12 -3 9 2Q8 9 17 23Q6 12 0 10Q-6 12 -17 23Q-8 8 -9 2Q-12 -4 -27 -10Q-12 -5 -6 -7Q-1 -12 0 -28"/>
+                <path opacity=".55" d="M0 -27Q1 -17 3 -12M26 -9L12 -3M16 22L8 11M-16 22L-8 11M-26 -9L-12 -5"/>
+                <circle r="3.6" fill="#f8db95" stroke="#dbac59" stroke-width=".8"/>
+            </g>
+            <g id="flower">
+                <path d="M0 0Q18 -9 26 9"/>
+                <g transform="translate(26 9) rotate(-36)">
+                    <path class="petal tube" fill="#e4edff"/>
+                    <path class="petal fold" opacity=".65"/>
+                    <path class="leaf" d="M0 -3Q7 1 7 9L1 4L-5 9Q-5 1 0 -3Z"/>
+                    <use href="#corolla"/>
+                </g>
+            </g>
+        </defs>
+    </svg>
+    <svg class="morning-glory vine-right" aria-hidden="true" focusable="false"></svg>
     <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/morning-glory.js"></script>
 </body>
 
 </html>

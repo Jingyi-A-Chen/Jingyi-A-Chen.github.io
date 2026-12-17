@@ -1,4 +1,4 @@
-import { about, advisors, education, honors, profile, publications } from './content.js';
+import { about, advisors, education, honors, profile, publications, service } from './content.js';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -15,37 +15,22 @@ function renderProfile() {
     $('#profile-photo').src = profile.photo;
     $('#profile-photo').alt = `${profile.name} profile photo`;
     $('#name').textContent = profile.name;
-    $('#native-name').textContent = profile.nativeName || '';
-    $('#role').textContent = profile.role;
-    $('#affiliation').textContent = profile.affiliation;
     $('#location').textContent = profile.location;
     $('#email').href = `mailto:${profile.email}`;
-    $('#email').textContent = profile.email;
-
-    const links = $('#profile-links');
-    profile.links.forEach((item) => links.append(link(item)));
-
-    const interests = $('#interests');
-    profile.interests.forEach((item) => {
-        const chip = document.createElement('span');
-        chip.textContent = item;
-        interests.append(chip);
-    });
+    $('#email span').textContent = profile.email;
+    $('#github').href = profile.github;
 }
 
 function renderAbout() {
     const container = $('#about-text');
-    about.forEach((text) => {
-        const paragraph = document.createElement('p');
-        paragraph.textContent = text;
-        container.append(paragraph);
-    });
-
-    const advisorList = $('#advisors');
+    container.append(about.introduction, ' ', link(profile.department), ' at the ',
+        link(profile.affiliation), ' (HKUST), advised by ');
     advisors.forEach((advisor, index) => {
-        advisorList.append(link(advisor));
-        if (index < advisors.length - 1) advisorList.append(', ');
+        if (index > 0) container.append(' and ');
+        container.append('Prof.\u00a0', link(advisor));
     });
+    container.append('.');
+    $('#research').textContent = about.research;
 }
 
 function renderEducation() {
@@ -64,20 +49,39 @@ function renderPublications() {
     publications.forEach((item) => {
         const row = document.createElement('li');
 
-        const title = document.createElement('strong');
+        const venue = document.createElement('div');
+        venue.className = 'publication-venue';
+        const label = document.createElement('abbr');
+        label.textContent = item.venue;
+        label.title = item.venueTitle;
+        venue.append(label, item.year);
+        row.append(venue);
+
+        const title = link({ label: item.title, url: item.url });
         title.className = 'publication-title';
-        title.textContent = item.title;
         row.append(title);
 
         const authors = document.createElement('span');
-        authors.textContent = item.authors;
+        item.authors.split(', ').forEach((name, index) => {
+            if (index) authors.append(', ');
+            if (name === profile.name) {
+                const author = document.createElement('strong');
+                author.textContent = name;
+                authors.append(author);
+            } else {
+                authors.append(name);
+            }
+        });
         row.append(authors);
+        list.append(row);
+    });
+}
 
-        const venue = document.createElement('span');
-        venue.className = 'publication-venue';
-        venue.append(link({ label: item.venue, url: item.url }));
-        venue.append(` · ${item.year}`);
-        row.append(venue);
+function renderService() {
+    const list = $('#service-list');
+    service.forEach((item) => {
+        const row = document.createElement('li');
+        row.append(link(item), item.role);
         list.append(row);
     });
 }
@@ -86,13 +90,17 @@ function renderHonors() {
     const list = $('#honors-list');
     honors.forEach((item) => {
         const row = document.createElement('li');
-        row.textContent = item;
+        const distinction = document.createElement('span');
+        distinction.textContent = item.distinction;
+        row.append(distinction, item.event);
+        if (item.date) row.append(` · ${item.date}`);
         list.append(row);
     });
 }
 
 renderProfile();
 renderAbout();
-renderEducation();
 renderPublications();
+renderService();
+renderEducation();
 renderHonors();
